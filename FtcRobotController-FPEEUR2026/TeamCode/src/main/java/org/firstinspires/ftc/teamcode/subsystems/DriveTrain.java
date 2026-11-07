@@ -31,7 +31,7 @@ public class DriveTrain {
     public Constants.Alliance alliance = Constants.Alliance.BLUE;
     private final Zone farZone;
     private final Zone nearZone;
-    private  Pose resetPoseClose,resetPoseFar;
+    private  Pose resetPoseClose,resetPoseFar, resetPoseZone;
     private Pose lastPose = new Pose(8,8);
 
     PoseCorrector poseCorrector;
@@ -77,7 +77,7 @@ public class DriveTrain {
             else
                 yawOffset = 0;
         }else{
-            follower.setPose(resetPoseFar);
+            follower.setPose(resetPoseZone);
             yawOffset = 0;
         }
 
@@ -95,13 +95,10 @@ public class DriveTrain {
 
         //resetPose
         if (gamepad1.options) {
-            yawOffset = rawYaw;
-            follower.setPose(resetPoseClose);
+            yawOffset = 0;
+            follower.setPose(resetPoseZone);
         }else if (gamepad1.share){
-            if(yawOffset>0)
-                yawOffset = rawYaw-180;
-            else
-                yawOffset = rawYaw+180;
+            yawOffset = 180;
             follower.setPose(resetPoseFar);
         }
 
@@ -189,6 +186,11 @@ public class DriveTrain {
                     7.15,
                     Math.toRadians(headingResetFar)
             );
+            resetPoseZone = new Pose(
+                    7.25,
+                    7.15,
+                    Math.toRadians(headingResetClose)
+            );
         }else{
             headingResetClose = 0;
             headingResetFar = 180;
@@ -201,6 +203,11 @@ public class DriveTrain {
                     7.25,
                     7.15,
                     Math.toRadians(headingResetFar)
+            );
+            resetPoseZone = new Pose(
+                    136.75,
+                    7.15,
+                    Math.toRadians(headingResetClose)
             );
         }
     }
