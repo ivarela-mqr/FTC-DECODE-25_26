@@ -44,28 +44,34 @@ public class FPEEUR26TeleOpMode extends OpMode {
         double yawAngle = driveTrain.TeleOp(gamepad1,gamepad2,telemetry,Math.toRadians(shooter.getTurretAngle()),
                 shooter.goalPose);
 
-        //boolean isInShootZone = driveTrain.isInShootZone();
+        boolean isInShootZone = driveTrain.isInShootZone();
 
         intakeStateMachine.TeleOp((shooter.canShoot(gamepad1) && gamepad1.right_trigger > 0.1),
                                     gamepad1, gamepad2);
         shooter.TeleOp(gamepad1, gamepad2, telemetry, yawAngle, driveTrain.follower,
-                                    intakeStateMachine.isFull(),true);
+                intakeStateMachine.isFull(),true);
 
         actualTimer.resetTimer();
-        if(!rumble && timeElapsed() > 105){
+        /*if(!rumble && timeElapsed() > 105){
             rumble = true;
             gamepad1.rumble(2000);
             gamepad2.rumble(2000);
         }
 
-        /*if(isInShootZone){
+        if(isInShootZone){
             gamepad1.rumble(1000);
         }*/
 
-        //telemetry.addData("Shooter Vel",shooter.shooter0.getVelocity());
-        //telemetry.addData("Pos hood",shooter.coverR.getPosition());
-        //telemetry.addData("Angle shooter",shooter.getTurretAngle());
-        //telemetry.addData("Target angle",shooter.getTurretAngle());
+
+        //telemetry.addData("First Artifact in", intakeStateMachine.intake.firstArtifactIn());
+        //telemetry.addData("Second Artifact in", intakeStateMachine.intake.secondArtifactIn());
+        //telemetry.addData("Third Artifact in", intakeStateMachine.intake.thirdArtifactIn());
+        //telemetry.addData("Estado", intakeStateMachine.state);
+
+        telemetry.addData("Shooter Vel",shooter.shooter0.getVelocity());
+        telemetry.addData("Pos hood",shooter.coverR.getPosition());
+        telemetry.addData("Angle shooter",shooter.getTurretAngle());
+        telemetry.addData("Target angle",shooter.getTurretAngle());
         //telemetry.addData("Angle robot",driveTrain.orientation.getYaw(AngleUnit.DEGREES));
         //telemetry.addData("Intake state",intakeStateMachine.state);
         telemetry.update();

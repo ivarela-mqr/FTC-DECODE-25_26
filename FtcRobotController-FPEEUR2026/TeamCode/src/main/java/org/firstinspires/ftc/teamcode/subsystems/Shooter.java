@@ -164,11 +164,11 @@ public class Shooter {
         double distance = getDistanceInches(follower);
         if(distance > 0 && teleOp && autoAdjust){
             double pos = distance < 120 ?
-                    0.32 + 0.005*distance + 1.7162589999999998e-19*Math.pow(distance,2) :
-                    0.003333333*distance + 0.41;
+                    0.27 + 0.005*distance + 1.7162589999999998e-19*Math.pow(distance,2) :
+                    0.003333333*distance + 0.39;
 
             curTargetVelocity = distance < 155 ?
-                    -13507.86 + 557.2081*distance - 7.585888*Math.pow(distance,2)
+                    -13407.86 + 557.2081*distance - 7.585888*Math.pow(distance,2)
                             + 0.04503782*Math.pow(distance,3) - 0.00009761896*Math.pow(distance,4) :
 
                     curTargetVelocity;
